@@ -2,6 +2,12 @@
 
 ## 1. Architecture summary
 
+The current implementation is a staged MVP. It includes a MySQL-backed public
+politician directory, statement search and detail pages, and a separate
+editorial workspace. The current editorial backend accepts source URLs and
+metadata; binary evidence uploads, account editing/deactivation, configurable
+role permissions, and response or correction workflows remain future work.
+
 The MVP is a modular full-stack application:
 
 ```text
@@ -55,11 +61,16 @@ Repositories own SQL; services own workflow and domain rules.
 
 For browser-based administration:
 
-- HttpOnly, Secure, SameSite session cookies
+- HttpOnly, Secure-in-production, SameSite=Strict session cookies
 - CSRF protection for cookie-authenticated mutations
-- Server-side sessions or opaque session identifiers
+- Opaque random session identifiers stored only as SHA-256 hashes in MySQL
+- Eight-hour expiry with database-backed revocation at logout
 - Argon2id password hashing
 - Account lockout and password reset rate limits
+
+The current implementation rate-limits login attempts per API process. A
+multi-instance production deployment should configure a shared rate-limit
+store and trusted-proxy settings.
 
 Recommended MVP roles:
 
@@ -117,11 +128,18 @@ Any non-draft state  -> withdrawn
 published            -> corrected
 ```
 
-Dual approval should be represented as separate verification records rather than a boolean on the statement. At least one screening and one final approval must come from distinct authorized users before publication.
+The first implementation uses `draft -> under_review -> published`, with
+`withdrawn` reserved for future moderation. Each submit increments a review
+cycle. Evidence and editorial approvals must be the latest approved decisions
+in the active cycle, come from distinct reviewers, and neither reviewer may be
+the statement author. Publication requires a separate Chief Editor permission.
 
 ## 7. Evidence storage
 
-Use presigned uploads directly to S3-compatible storage. Express shall create a pending evidence record, then validate the object and checksum after storage.
+Presigned uploads directly to S3-compatible storage are the planned evidence
+implementation; the current stage stores source URLs and metadata only.
+Express shall create a pending evidence record, then validate the object and
+checksum after storage.
 
 Evidence lifecycle:
 
@@ -212,3 +230,11 @@ Record structured logs for:
 - Backup and restore results
 
 Do not log passwords, session secrets or raw evidence file contents.
+
+## 13. Current API coverage
+
+- Public: `GET /api/v1/statements`, `GET /api/v1/statements/:id`
+- Session: `POST /api/v1/admin/auth/login`, `GET /api/v1/admin/auth/me`, `POST /api/v1/admin/auth/logout`
+- Editorial: parties, politicians, statement drafts, source URLs, review submission and publication
+- Administration: initial bootstrap, role-scoped account creation, and audit-log viewing
+- Bootstrap: one-time `npm run admin:bootstrap` command for the initial super administrator

@@ -1,0 +1,24 @@
+{
+  "name": "sri-lankan-political-accountability-archive",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/public-web",
+    "apps/admin-web",
+    "services/api"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,public,admin -c blue,green,magenta \"npm run dev --workspace=@slaa/api\" \"npm run dev --workspace=@slaa/public-web\" \"npm run dev --workspace=@slaa/admin-web\"",
+    "build": "npm run build --workspace=@slaa/api && npm run build --workspace=@slaa/public-web && npm run build --workspace=@slaa/admin-web",
+    "test": "npm run test --workspace=@slaa/api",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose stop db",
+    "db:migrate": "npm run migrate --workspace=@slaa/api",
+    "db:seed": "npm run seed --workspace=@slaa/api",
+    "admin:bootstrap": "npm run bootstrap-admin --workspace=@slaa/api"
+  },
+  "devDependencies": {
+    "concurrently": "latest",
+    "typescript": "latest"
+  }
+}

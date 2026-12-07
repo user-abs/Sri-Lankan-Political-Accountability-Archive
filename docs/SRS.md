@@ -31,6 +31,16 @@ This specification translates [../PLAN.txt](../PLAN.txt) into an MVP implementat
 - Dedicated external search infrastructure
 - Automatic contradiction detection
 
+### 2.3 Current implementation boundary
+
+The current working slice implements the public politician directory, public
+statement search and detail pages, admin login, party and politician creation,
+source URL records, and a two-reviewer publication workflow. Preserved media
+uploads, statement relationships, correction requests, official responses,
+account editing/deactivation, configurable role permissions, full statement
+history timelines and annual reporting remain unimplemented; this is not yet
+the complete MVP described below.
+
 ## 3. Actors
 
 | Actor | Responsibilities |
@@ -248,12 +258,12 @@ The public website shall expose, where appropriate:
 The MVP is complete when:
 
 1. An administrator can create and maintain a politician profile and historical affiliations.
-2. An authorized user can create a draft statement and attach a source and evidence file.
+2. An authorized user can create a draft statement and attach a source reference; binary evidence upload remains a follow-on requirement.
 3. A statement passes a two-person publication review.
 4. A public visitor can open a permanent statement URL without logging in.
 5. A public visitor can search statements and filter by core dimensions.
-6. A published relationship can be viewed on both connected statement pages.
-7. Corrections remain visible and do not erase original values.
-8. Publish, edit, unpublish and role-change actions appear in the audit log.
-9. Draft, unapproved and withdrawn records are absent from public APIs.
+6. A published relationship can be viewed on both connected statement pages (future stage).
+7. Corrections remain visible and do not erase original values (future stage).
+8. Publish, edit and review actions appear in the audit log.
+9. Draft and unapproved records are absent from public APIs.
 

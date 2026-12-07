@@ -39,20 +39,10 @@
 │   └── api/
 │       ├── src/
 │       │   ├── config/
-│       │   ├── domain/
-│       │   │   ├── politicians/
-│       │   │   ├── statements/
-│       │   │   ├── evidence/
-│       │   │   ├── verification/
-│       │   │   ├── relations/
-│       │   │   ├── corrections/
-│       │   │   └── auth/
-│       │   ├── middleware/
-│       │   ├── modules/
-│       │   ├── repositories/
-│       │   ├── routes/
-│       │   ├── services/
-│       │   ├── jobs/
+│       │   ├── auth/
+│       │   ├── db/
+│       │   ├── politicians/
+│       │   └── statements/
 │       │   └── server.ts
 │       ├── migrations/
 │       ├── test/
@@ -75,7 +65,7 @@
 ├── scripts/
 ├── .env.example
 ├── package.json
-├── pnpm-workspace.yaml
+├── package-lock.json
 └── README.md
 ```
 
@@ -84,6 +74,7 @@
 - `apps/public-web`: public rendering and public search only
 - `apps/admin-web`: internal workflows and no direct database access
 - `services/api`: all domain rules and mutations
+- `services/api/migrations`: sequential schema changes, applied via `npm run db:migrate`
 - `packages/api-contract`: OpenAPI or generated types shared by clients
 - `packages/ui`: accessible design-system components
 - `infra`: deployment configuration and environment templates
