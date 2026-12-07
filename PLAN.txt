@@ -1,0 +1,638 @@
+# **Project Plan: Sri Lankan Political Accountability Archive**
+
+PROJECT CONCEPT · WEB-BASED CIVIC INFORMATION PLATFORM
+
+**A permanent, independent, searchable public archive of statements, promises, positions and public commitments made by Sri Lankan politicians.**
+
+## **1. Project vision**
+
+The objective is to establish a reliable historical record of what Sri Lankan politicians say publicly, what they promise, how their positions change over time, and whether their claims are supported by available evidence.
+
+The platform will allow any citizen to search for a politician and examine their public statement history, including original recordings, dates, sources, related statements, verification results and subsequent explanations.
+
+The platform will not be owned or controlled by political parties or politicians. Its records will be maintained by an independent administrative and editorial organization.
+
+**Core principle: Politicians may change their positions, but their historical public statements should not disappear.**
+
+## **2. Main objectives**
+
+1. Preserve politicians' public statements for future reference.
+2. Make election promises and public commitments searchable.
+3. Identify apparent contradictions between statements made at different times.
+4. Provide original evidence so citizens can independently assess claims.
+5. Maintain a transparent history of corrections, clarifications and responses.
+6. Encourage accountability through accessible public information.
+7. Build a long-term historical database of Sri Lankan political statements.
+
+## **3. User roles**
+
+The platform will have three main user categories.
+
+| User                       | Responsibilities                                                           |
+| -------------------------- | -------------------------------------------------------------------------- |
+| Public visitors            | Search, browse and examine records                                         |
+| Registered contributors    | Submit statements, sources and supporting evidence                         |
+| Independent administrators | Manage profiles, verify evidence, approve publications and handle disputes |
+
+Politicians will not control their profiles. They will not have permission to delete, edit or approve records.
+
+They may submit an official response or correction request through a dedicated public process. These submissions will be reviewed independently.
+
+## **4. Politician profile management**
+
+Every politician will have a dedicated public profile created and maintained by the administrative team.
+
+A profile will exist independently of whether the politician participates in the platform.
+
+### **Information stored in each profile**
+
+- Full name and photograph.
+- Political party and party history.
+- Current and previous political positions.
+- Parliamentary membership and constituency, where applicable.
+- Periods in public office.
+- Election participation and public commitments.
+- Complete recorded statement history.
+- Official responses and corrections.
+- Related statements and verification records.
+
+### **Profile lifecycle**
+
+Profiles should remain permanent, even when politicians:
+
+- Leave their political party.
+- Join another political party.
+- Lose an election.
+- Retire from politics.
+- Leave public office.
+
+The system should preserve historical affiliations and positions rather than simply overwriting them.
+
+## **5. Statement management system**
+
+This is the central component of the entire platform.
+
+Every statement should be stored as an individual, independently identifiable record.
+
+### **Information required for each statement**
+
+| Field               | Description                                         |
+| ------------------- | --------------------------------------------------- |
+| Statement ID        | Unique identification number                        |
+| Politician          | Connected politician profile                        |
+| Statement           | Exact quotation or relevant excerpt                 |
+| Date                | Date the statement was made                         |
+| Location            | Where it was made, if known                         |
+| Category            | Economy, education, security, taxation, etc.        |
+| Language            | Sinhala, Tamil or English                           |
+| Statement type      | Promise, opinion, factual claim, announcement, etc. |
+| Original source     | Video, audio, document or article                   |
+| Source URL          | Original publication link                           |
+| Context             | Surrounding discussion and circumstances            |
+| Verification status | Current editorial assessment                        |
+| Publication date    | Date the record was published                       |
+
+### **Statement categories**
+
+- Election promises
+- Government policy announcements
+- Parliamentary statements
+- Public speeches
+- Press conferences
+- Television and radio interviews
+- Social media statements
+- Public commitments
+- Factual claims
+- Political positions
+- Revisions or withdrawals of previous commitments
+
+The platform should distinguish a politician's opinion from a verifiable factual claim. Not every political statement can or should be fact-checked.
+
+## **6. Evidence and source management**
+
+A statement without evidence should not be treated as an established quotation.
+
+The system should support:
+
+- Original video recordings.
+- Audio recordings.
+- Parliamentary transcripts.
+- Official government documents.
+- Newspaper articles.
+- Television interviews.
+- Public social media posts.
+- Official press releases.
+- Archived webpages.
+
+### **Evidence preservation**
+
+Each evidence record should include:
+
+- Original source URL.
+- Source publisher.
+- Publication date.
+- Date collected.
+- Archived copy, where legally permitted.
+- File checksum (SHA-256).
+- Administrator who submitted the evidence.
+- Verification notes.
+
+The checksum helps identify whether a stored evidence file has changed. It does not, by itself, prove that the original recording is authentic.
+
+**Important:** Preserve original evidence separately from edited clips. If a short clip is published, the full recording or surrounding context should be linked whenever available.
+
+## **7. Contradiction and statement relationship engine**
+
+Core differentiating feature
+
+This is one of the most important features of the project.
+
+The system should allow administrators to connect two or more statements made by the same politician.
+
+For example:
+
+**Illustrative contradiction record**
+
+Original statement
+
+**Statement #000124**
+
+"We will not increase taxes."
+
+10 January 2026 · Public speech
+
+Related statement
+
+Later statement
+
+**Statement #000391**
+
+"An increase in taxes is necessary."
+
+20 September 2026 · Television interview
+
+**Independent editorial review**
+
+The two statements appear to reflect different positions. Their full context, the specific taxes involved, and any intervening policy changes must be examined before classifying them.
+
+Under review
+
+### **Relationship types**
+
+The system should support these relationships:
+
+| Relationship       | Meaning                                                        |
+| ------------------ | -------------------------------------------------------------- |
+| Contradicts        | Statements appear to conflict                                  |
+| Changes position   | A politician expresses a different position                    |
+| Clarifies          | A later statement explains an earlier one                      |
+| Withdraws          | An earlier promise or statement is withdrawn                   |
+| Repeats            | A similar statement is made again                              |
+| Fulfills           | Evidence indicates a commitment was fulfilled                  |
+| Partially fulfills | Some aspects of a commitment were fulfilled                    |
+| Unfulfilled        | A commitment was not fulfilled by the relevant assessment date |
+| Related            | Statements concern the same subject                            |
+
+These relationships must be individually reviewed and justified. An apparent contradiction is not automatically proof of dishonesty.
+
+## **8. Verification and editorial review**
+
+Every submitted statement must go through a defined review process.
+
+**Publication workflow**
+
+1. **Statement collection**
+
+   Administrator or contributor submits a statement and its source.
+2. **Initial screening**
+
+   Check politician identity, date, source and relevance.
+3. **Evidence verification**
+
+   Review the original recording or document and surrounding context.
+4. **Editorial review**
+
+   A second reviewer examines the record and proposed classification.
+5. **Publication approval**
+
+   An authorized editor approves the statement for public viewing.
+6. **Ongoing review**
+
+   New evidence, official responses and correction requests can be added later.
+
+### **Verification statuses**
+
+| Status                     | Meaning                                             |
+| -------------------------- | --------------------------------------------------- |
+| Verified source            | The source and attribution have been checked        |
+| Under review               | Verification is ongoing                             |
+| Disputed                   | A material dispute has been raised                  |
+| Corrected                  | A correction has been published                     |
+| Insufficient evidence      | Available evidence cannot establish the claim       |
+| Withdrawn from publication | The record has been unpublished with an explanation |
+
+For factual claims, the platform should separately record the factual assessment. This prevents source authenticity and factual accuracy from being confused.
+
+## **9. Public website features**
+
+The public website should be simple, accessible and easy to navigate.
+
+### **A. Homepage**
+
+[Josh Turek Missed Most of His Iowa House Votes While Running for Senate — Transparency Report](https://images.openai.com/static-rsc-4/8YWj2R5YQkdGB7ltczGK_hCSZVr2IZoLfk1dMcPwRjqei76uGt-pev-e8_SCJxznKLvipulDLma4MOLfR2ucyIyeK3CXkijtpwemeWCW1zNiRN0oELT5OIMbm7Q4U8Px7TkglY2h8MoZQcTVLeCRVj7N0UV3TA28yMOkZKYyC5A?purpose=inline)
+
+[transparencyreport.io](https://transparencyreport.io/reports/josh-turek-missed-iowa-house-votes?utm_source=chatgpt.com)
+
+The homepage should include:
+
+- Large politician search bar.
+- Recently published statements.
+- Recently updated politician profiles.
+- Trending political topics.
+- Recently reviewed claims.
+- Latest public commitments.
+- Search by political party.
+
+### **B. Politician directory**
+
+[writethem.bm | Contact Your Bermuda MP | dot.bm](https://images.openai.com/static-rsc-4/ajSK_8www-bmiLyBe5lnaJORr6omODhPpRwD66IIoj5PBGBC4FnmYpHd1s3sj_7rLklp7MIsXrUMJmDQ3BR0b4Ph13394GqM_3p5-yAF0pK9mWxP1NJKw8yfc_Pz8XE8HnvrrzrhHkNxBQB4_9ng_UtxGm7jk_rkDYpTV5tLfpk?purpose=inline)
+
+[dot.bm](https://dot.bm/projects/writethem/?utm_source=chatgpt.com)
+
+Users should be able to browse politicians by:
+
+- Name.
+- Political party.
+- Current or former position.
+- Constituency.
+- Time period.
+- Political affiliation history.
+
+### **C. Politician profile page**
+
+[Diseño de web Irekia: Gobierno Abierto en el Gobierno Vasco](https://images.openai.com/static-rsc-4/T6Y7bhvMnzo3bsGGP00CWERfNuK-i-icsinjt8D5zY541QdkxC8rXokoOZ612o2m5NLxCBTEASjsxHmT5DsPK80yFpRrxR7qdcXoaYVydC12UEkB4XH-qu1ppL2rrIZ4IO2BbEDTgiAa8fd59yCmW3qykRxiqoF_U6vYX9Y5bW4?purpose=inline)
+
+[vudumedia.com](https://vudumedia.com/proyecto/diseno-web-irekia/?utm_source=chatgpt.com)
+
+Each profile should have dedicated sections:
+
+1. Overview.
+2. Statement history.
+3. Election promises.
+4. Political positions.
+5. Related contradictions.
+6. Official responses.
+7. Evidence and sources.
+8. Profile change history.
+
+### **D. Advanced statement search**
+
+Users should be able to search using ordinary words or phrases.
+
+Example searches:
+
+- "Electricity price reduction"
+- "Tax increase"
+- "Free education"
+- "Foreign debt"
+- "Fuel prices"
+
+Search filters should include politician, party, date range, topic, language, statement type and verification status.
+
+### **E. Statement detail page**
+
+Every statement should have its own permanent URL.
+
+The page should display the quotation, original source, relevant recording, date, context, verification history, related statements and official responses.
+
+This is especially important because users should be able to share a direct link to a particular statement on social media.
+
+## **10. Independent administration portal**
+
+[Lasso Moderation: AI Content Moderation tooling out of the box | Product Hunt](https://images.openai.com/static-rsc-4/2Mp3DB8_knRHbcMNoTAz76q96rbYkVCBGnJYJsXJBDNUvPKKEacnJeHvPL1FyfUiwRpVarj2yeNQ3CyAC0dy37CWx0Dk6EFBpO4xMKu5kpsGQkeiXdW4tmCnNRk6kBPABuOJwrg_80raRVjCDw8GyOMfsdEEndIAhgLuH2y_zS0?purpose=inline)
+
+[producthunt.com](https://www.producthunt.com/products/lasso-moderation?utm_source=chatgpt.com)
+
+The administration portal will be separate from the public website.
+
+### **Administrative modules**
+
+| Module        | Function                                   |
+| ------------- | ------------------------------------------ |
+| Dashboard     | Overall platform activity                  |
+| Politicians   | Create and maintain profiles               |
+| Statements    | Create, edit and manage records            |
+| Evidence      | Upload and organize sources                |
+| Verification  | Review submitted statements                |
+| Relationships | Connect related statements                 |
+| Contributors  | Manage public submissions                  |
+| Corrections   | Review correction requests                 |
+| Responses     | Publish official responses                 |
+| Users         | Manage administrators and permissions      |
+| Audit logs    | Track every administrative action          |
+| Reports       | Generate transparency and activity reports |
+
+### **Administrative permissions**
+
+Use role-based access control.
+
+- Super administrator: system configuration and administrator management.
+- Chief editor: final publication authority.
+- Researcher: collect statements and evidence.
+- Verifier: review evidence and classifications.
+- Editor: review and approve publication.
+- Moderator: manage public submissions and disputes.
+
+Important records should require a second-person review before publication. No administrator should be able to silently erase a published record or its history.
+
+## **11. Public contribution system**
+
+Citizens should be able to help expand the archive.
+
+A public submission form should allow someone to submit:
+
+- Politician name.
+- Statement or quotation.
+- Date, if known.
+- Original source URL.
+- Video or document evidence.
+- Additional context.
+
+All submissions should enter a moderation queue. They must never appear as verified statements automatically.
+
+The system should also support duplicate detection, spam prevention, anonymous tips with appropriate safeguards, and protection against malicious uploads.
+
+## **12. Politician responses and corrections**
+
+The platform should give politicians a fair opportunity to respond.
+
+A dedicated process should allow a politician or authorized representative to submit:
+
+- A clarification.
+- A correction request.
+- Additional evidence.
+- An explanation of changed policy.
+- A response to an editorial assessment.
+
+The administrator reviews the request and publishes accepted material alongside the original record.
+
+The original statement should remain preserved unless there is a legitimate reason to restrict or remove access, such as a legal order or a serious privacy or safety issue. Any such action should itself be documented.
+
+## **13. Technology and system architecture**
+
+For this project, I recommend using the same general technology stack as your Complaint Management System. You already have experience with React, Express and MySQL, so you can build on that foundation.&#x20;
+
+**Frontend**\
+**React + Vite**
+
+Public website and administration portal
+
+**Backend**\
+**Node.js + Express**
+
+REST API · Authentication · Authorization · Business logic
+
+**MySQL**
+
+Structured records and relationships
+
+**Object storage**
+
+Videos, audio and documents
+
+**Search engine**
+
+MySQL full-text search initially; dedicated search infrastructure as the archive grows
+
+### **Recommended supporting technologies**
+
+- Frontend: React, Vite, Tailwind CSS.
+- Backend: Node.js, Express.
+- Database: MySQL.
+- Authentication: JWT with secure session handling.
+- File storage: S3-compatible object storage.
+- Search: MySQL full-text indexing initially.
+- Video playback: Embedded original sources or controlled video hosting.
+- Deployment: Cloud hosting with a managed database.
+- Backups: Automated database and evidence-storage backups.
+
+### **Important technical requirements**
+
+- Responsive desktop and mobile design.
+- Sinhala, Tamil and English Unicode support.
+- Search engine optimization.
+- Secure password storage.
+- Role-based permissions.
+- Rate limiting and spam protection.
+- Database backups and recovery testing.
+- Evidence integrity checks.
+- Administrative audit logging.
+- Protection against unauthorized record modification.
+
+## **14. Proposed database structure**
+
+The database should be designed around the relationships between politicians, statements, sources and verification records.
+
+| Database table             | Purpose                                |
+| -------------------------- | -------------------------------------- |
+| `politicians`              | Permanent politician profiles          |
+| `political_parties`        | Political party information            |
+| `politician_party_history` | Historical party memberships           |
+| `politician_positions`     | Public offices and positions           |
+| `statements`               | Main statement records                 |
+| `statement_categories`     | Topics and categories                  |
+| `statement_sources`        | Original evidence references           |
+| `evidence_files`           | Stored recordings and documents        |
+| `statement_relations`      | Contradictions and other relationships |
+| `verification_reviews`     | Editorial assessments                  |
+| `official_responses`       | Politician responses                   |
+| `correction_requests`      | Requests to correct records            |
+| `public_submissions`       | Citizen-submitted material             |
+| `admin_users`              | Independent administrators             |
+| `admin_roles`              | Administrative permissions             |
+| `audit_logs`               | Administrative activity history        |
+
+A key design principle: a politician can have many statements, a statement can have multiple sources, and two statements can have multiple relationships.
+
+This structure will allow the platform to grow without redesigning its fundamental database.
+
+## **15. Independence, transparency and governance**
+
+The credibility of this project depends on its governance as much as its technology.
+
+I'd establish the following principles before public launch.
+
+**Organizational independence**
+
+- No political party controls editorial decisions.
+- No politician can appoint or dismiss editors unilaterally.
+- Funding sources and major donors are disclosed.
+- Administrators disclose political and financial conflicts of interest.
+
+**Editorial independence**
+
+- Publish a transparent verification methodology.
+- Apply the same evidence standards to every politician.
+- Provide a right of reply.
+- Publish corrections visibly.
+- Keep a record of disputed editorial decisions.
+- Have important assessments reviewed by more than one person.
+
+**Public transparency**
+
+- Publish annual transparency reports.
+- Disclose how many statements were collected and reviewed.
+- Explain why records were corrected or restricted.
+- Provide a public methodology and complaints procedure.
+
+**Legal and safety considerations**
+
+Before launch, obtain Sri Lankan legal review of defamation, privacy, copyright, data protection, election-related publication and evidence-retention requirements. The platform should have a documented legal-review and takedown procedure without allowing political pressure to silently rewrite the archive.
+
+## **16. Development roadmap**
+
+I recommend developing the platform in seven phases.
+
+1. **Phase 1 — Foundation**
+
+   First development priority
+   - Project setup and database.
+   - Politician profile management.
+   - Political party management.
+   - Administrative authentication.
+   - Basic public politician directory.
+2. **Phase 2 — Statement archive**
+   - Create and manage statements.
+   - Attach sources and evidence.
+   - Categorize statements.
+   - Record dates, context and languages.
+   - Publish individual statement pages.
+3. **Phase 3 — Verification**
+   - Verification workflow.
+   - Multiple reviewer approvals.
+   - Evidence review.
+   - Verification status.
+   - Correction and audit history.
+4. **Phase 4 — Public search**
+   - Search politicians.
+   - Search statements and quotations.
+   - Filter by party, topic and dates.
+   - Browse politician statement timelines.
+5. **Phase 5 — Accountability engine**
+   - Connect related statements.
+   - Identify apparent contradictions.
+   - Track changes in political positions.
+   - Track election promises and their progress.
+   - Publish editorial assessments.
+6. **Phase 6 — Public participation**
+   - Citizen submissions.
+   - Official politician responses.
+   - Correction requests.
+   - Dispute and appeal management.
+7. **Phase 7 — Advanced platform**
+   - Sinhala, Tamil and English search improvements.
+   - Automated transcription assistance.
+   - Speech-to-text processing.
+   - AI-assisted identification of potentially related statements.
+   - Public analytics.
+   - Historical reports and data exports.
+
+AI should assist researchers, not independently publish statements, determine that someone lied, or make final editorial judgments.
+
+## **17. Initial launch strategy**
+
+Do not attempt to index every politician in the country on the first day.
+
+Start with a manageable pilot.
+
+**Initial launch:**
+
+- Create profiles for a selected group of national-level politicians.
+- Collect statements from a defined historical period.
+- Prioritize parliamentary speeches, official press conferences, election promises and major interviews.
+- Publish only records that meet the evidence requirements.
+- Test the verification and correction processes.
+- Expand the database as research capacity increases.
+
+Eventually, the system should cover national and local government representatives, including former politicians.
+
+## **18. Success measurement**
+
+Measure the quality and completeness of the archive rather than how many politicians receive negative assessments.
+
+Suggested indicators:
+
+| Indicator                    | What it measures           |
+| ---------------------------- | -------------------------- |
+| Profiles created             | Coverage of politicians    |
+| Statements collected         | Size of historical archive |
+| Evidence-backed records      | Quality of documentation   |
+| Review completion            | Editorial workload         |
+| Correction processing time   | Responsiveness             |
+| Public submissions processed | Citizen participation      |
+| Source availability          | Accessibility of evidence  |
+| Historical coverage          | Long-term preservation     |
+
+# **19. Final MVP — The first working version**
+
+Before developing all seven phases, I'd build a complete first version with these features:
+
+MVP scope
+
+| Feature                         | Included |
+| ------------------------------- | -------- |
+| Politician profiles             | Yes      |
+| Political party management      | Yes      |
+| Statement management            | Yes      |
+| Evidence and source attachments | Yes      |
+| Statement categorization        | Yes      |
+| Independent admin portal        | Yes      |
+| Verification and approval       | Yes      |
+| Public politician directory     | Yes      |
+| Public statement search         | Yes      |
+| Politician statement timelines  | Yes      |
+| Statement relationships         | Basic    |
+| Audit logs                      | Yes      |
+| Public citizen submissions      | Later    |
+| AI-assisted analysis            | Later    |
+| Advanced analytics              | Later    |
+
+The first version should already be a usable public archive, not merely an administrative prototype.
+
+# **20. Final project definition**
+
+# **Sri Lankan Political Accountability Archive**
+
+Proposed project
+
+**Project type:** Independent civic technology platform
+
+**Primary purpose:** Preserve and organize the public statements and commitments of Sri Lankan politicians.
+
+**Primary users:** Sri Lankan citizens, journalists, researchers, academics and civil society organizations.
+
+**Platform:** Web application accessible on desktop and mobile.
+
+**Administration:** Independent editorial and research team.
+
+**Core functionality:** Politician profiles, permanent statement records, evidence preservation, verification, historical comparisons and public search.
+
+**Long-term objective:** Establish a comprehensive, reliable and accessible historical record of political statements in Sri Lanka.
+
+**Foundational principle**
+
+A politician's public statements should not disappear simply because time has passed, political circumstances have changed, or someone denies making them.
+
+## **My recommendation for the actual development**
+
+I would build this as a serious, long-term project rather than a small political website.
+
+Three things should be prioritized above everything else:
+
+1. **Evidence:** Every important statement must be traceable to its original source.
+2. **Independence:** No political party or politician should control the archive.
+3. **Permanence:** Published historical records and their correction history should be preserved.
+
+One final architectural decision: make the archive publicly accessible without requiring registration. Citizens should be able to search and examine political records freely.
+
+**The next development step should be the complete software requirements specification (SRS), database schema, system architecture and project folder structure.** These will become the technical blueprint before we start building the React and Express application.
