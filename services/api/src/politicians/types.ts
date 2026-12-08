@@ -5,11 +5,15 @@ export interface PoliticianSummary {
   fullNameTa: string | null;
   photographUrl: string | null;
   currentParty: string | null;
+  currentPartySi: string | null;
+  currentPartyTa: string | null;
   currentPosition: string | null;
 }
 
 export interface PoliticianParty {
   name: string;
+  nameSi: string | null;
+  nameTa: string | null;
   startDate: string | null;
   endDate: string | null;
   isCurrent: boolean;

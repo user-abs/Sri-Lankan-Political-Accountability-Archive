@@ -19,8 +19,8 @@ export interface PublicStatementSummary {
   statementType: StatementType;
   verificationStatus: string;
   factualAssessment: string;
-  politician: { id: string; name: string };
-  category: { id: number; name: string } | null;
+  politician: { id: string; name: string; nameSi: string | null; nameTa: string | null };
+  category: { id: number; name: string; nameSi: string | null; nameTa: string | null } | null;
 }
 
 export interface PublicStatement extends PublicStatementSummary {

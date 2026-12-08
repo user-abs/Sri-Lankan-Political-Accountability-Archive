@@ -29,6 +29,10 @@ editorial review workflow before they appear on the public site.
 The public site runs at `http://localhost:5173`, the restricted editorial
 workspace at `http://localhost:5174`, and the API at `http://localhost:3001/api/v1`.
 The health endpoint is `/api/v1/health`.
+Both web apps include a persistent English, Sinhala, and Tamil interface
+selector. Editors can save Sinhala and Tamil party and politician names;
+statement quotations remain in their recorded original language and are not
+automatically translated.
 The sample `.env.example` enables public-key retrieval only for the loopback
 development MySQL connection used by the local Docker setup. Keep it disabled
 and configure verified TLS for non-local databases.

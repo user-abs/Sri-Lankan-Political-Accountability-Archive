@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { LanguageProvider, LanguageSwitcher, useLanguage } from "./i18n.js";
 
 interface Admin {
   id: number;
@@ -81,7 +82,8 @@ async function api<T>(url: string, options: RequestInit = {}, csrfToken?: string
   return response.json() as Promise<T>;
 }
 
-function App() {
+function AppContent() {
+  const { t } = useLanguage();
   const [admin, setAdmin] = useState<Admin | null>(null);
   const [csrfToken, setCsrfToken] = useState("");
   const [workspace, setWorkspace] = useState<WorkspaceData>({
@@ -164,7 +166,7 @@ function App() {
   }, [loadWorkspace]);
 
   if (loading) {
-    return <main className="loading-view" role="status">Loading editorial workspace…</main>;
+    return <main className="loading-view" role="status">{t("Loading editorial workspace…")}</main>;
   }
 
   if (!admin) {
@@ -176,27 +178,28 @@ function App() {
       <header className="admin-header">
         <a className="admin-brand" href="/" target="_blank" rel="noreferrer">
           <span className="admin-brand-mark">PA</span>
-          <span>EDITORIAL WORKSPACE</span>
+          <span>{t("EDITORIAL WORKSPACE")}</span>
         </a>
         <div className="admin-user">
-          <span>{admin.displayName}<small>{admin.role}</small></span>
-          <button type="button" className="quiet-button" onClick={logout}>Sign out</button>
+          <span>{admin.displayName}<small>{t(admin.role)}</small></span>
+          <LanguageSwitcher />
+          <button type="button" className="quiet-button" onClick={logout}>{t("Sign out")}</button>
         </div>
       </header>
 
       <main className="workspace-main">
         <div className="workspace-title">
           <div>
-            <p className="admin-eyebrow">INDEPENDENT ARCHIVE · EDITORIAL</p>
-            <h1>Research & review</h1>
+            <p className="admin-eyebrow">{t("INDEPENDENT ARCHIVE · EDITORIAL")}</p>
+            <h1>{t("Research & review")}</h1>
           </div>
-          <span className="secure-label"><span /> Restricted access</span>
+          <span className="secure-label"><span /> {t("Restricted access")}</span>
         </div>
 
         {error && <p className="admin-alert error" role="alert">{error}</p>}
         {notice && <p className="admin-alert success" role="status">{notice}</p>}
 
-        <section className="workflow-grid" aria-label="Create archive records">
+        <section className="workflow-grid" aria-label={t("Create archive records")}>
           {admin.permissions.includes("admins:manage") && (
             <AdminUserForm csrfToken={csrfToken} roles={roles} runAction={runAction} />
           )}
@@ -229,14 +232,15 @@ function App() {
         {admin.permissions.includes("audit:read") && <AuditPanel />}
       </main>
       <footer className="admin-footer">
-        <span>Records are not public until approved and published.</span>
-        <span>All editorial actions are audited.</span>
+        <span>{t("Records are not public until approved and published.")}</span>
+        <span>{t("All editorial actions are audited.")}</span>
       </footer>
     </div>
   );
 }
 
 function LoginPage({ onLogin, error }: { onLogin: (email: string, password: string) => Promise<void>; error: string }) {
+  const { t } = useLanguage();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -253,18 +257,19 @@ function LoginPage({ onLogin, error }: { onLogin: (email: string, password: stri
       <div className="login-panel">
         <a className="admin-brand login-brand" href="/">
           <span className="admin-brand-mark">PA</span>
-          <span>EDITORIAL WORKSPACE</span>
+          <span>{t("EDITORIAL WORKSPACE")}</span>
         </a>
-        <p className="admin-eyebrow">INDEPENDENT ARCHIVE</p>
-        <h1>Sign in</h1>
-        <p className="login-intro">Access is limited to authorized research and editorial staff.</p>
+        <div className="login-language"><LanguageSwitcher /></div>
+        <p className="admin-eyebrow">{t("INDEPENDENT ARCHIVE")}</p>
+        <h1>{t("Sign in")}</h1>
+        <p className="login-intro">{t("Access is limited to authorized research and editorial staff.")}</p>
         {error && <p className="admin-alert error" role="alert">{error}</p>}
         <form className="admin-form login-form" onSubmit={submit}>
-          <label>Email address<input type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} /></label>
-          <label>Password<input type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} /></label>
-          <button className="primary-button" disabled={submitting}>{submitting ? "Signing in…" : "Sign in securely"}</button>
+          <label>{t("Email address")}<input type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} /></label>
+          <label>{t("Password")}<input type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} /></label>
+          <button className="primary-button" disabled={submitting}>{submitting ? t("Signing in…") : t("Sign in securely")}</button>
         </form>
-        <a className="return-link" href="/">← Return to public archive</a>
+        <a className="return-link" href="/">{t("← Return to public archive")}</a>
       </div>
     </main>
   );
@@ -279,6 +284,7 @@ function AdminUserForm({
   roles: AdminRole[];
   runAction: (action: () => Promise<void>, message: string) => Promise<void>;
 }) {
+  const { t } = useLanguage();
   const [email, setEmail] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [password, setPassword] = useState("");
@@ -286,7 +292,7 @@ function AdminUserForm({
 
   return (
     <section className="admin-panel">
-      <div className="panel-heading"><span className="step-number">00</span><div><h2>Administrator access</h2><p>Create individual staff accounts with least-privilege roles.</p></div></div>
+      <div className="panel-heading"><span className="step-number">00</span><div><h2>{t("Administrator access")}</h2><p>{t("Create individual staff accounts with least-privilege roles.")}</p></div></div>
       <form className="admin-form" onSubmit={(event) => {
         event.preventDefault();
         void runAction(async () => {
@@ -297,13 +303,13 @@ function AdminUserForm({
           setEmail("");
           setDisplayName("");
           setPassword("");
-        }, "Administrator account created.");
+        }, t("Administrator account created."));
       }}>
-        <label>Display name<input required value={displayName} onChange={(event) => setDisplayName(event.target.value)} /></label>
-        <label>Email address<input type="email" required value={email} onChange={(event) => setEmail(event.target.value)} /></label>
-        <label>Initial password<input type="password" minLength={14} required value={password} onChange={(event) => setPassword(event.target.value)} /><span className="inline-note">Use a unique credential and transfer it through a separate secure channel.</span></label>
-        <label>Role<select value={roleName} onChange={(event) => setRoleName(event.target.value)}>{roles.map((role) => <option key={role.id} value={role.name}>{role.name}</option>)}</select></label>
-        <button className="secondary-button">Create staff account</button>
+        <label>{t("Display name")}<input required value={displayName} onChange={(event) => setDisplayName(event.target.value)} /></label>
+        <label>{t("Email address")}<input type="email" required value={email} onChange={(event) => setEmail(event.target.value)} /></label>
+        <label>{t("Initial password")}<input type="password" minLength={14} required value={password} onChange={(event) => setPassword(event.target.value)} /><span className="inline-note">{t("Use a unique credential and transfer it through a separate secure channel.")}</span></label>
+        <label>{t("Role")}<select value={roleName} onChange={(event) => setRoleName(event.target.value)}>{roles.map((role) => <option key={role.id} value={role.name}>{t(role.name)}</option>)}</select></label>
+        <button className="secondary-button">{t("Create staff account")}</button>
       </form>
     </section>
   );
@@ -320,47 +326,64 @@ function RecordSetup({
   politicians: Politician[];
   runAction: (action: () => Promise<void>, message: string) => Promise<void>;
 }) {
+  const { t } = useLanguage();
   const [partyName, setPartyName] = useState("");
+  const [partyNameSi, setPartyNameSi] = useState("");
+  const [partyNameTa, setPartyNameTa] = useState("");
   const [partySlug, setPartySlug] = useState("");
   const [politicianName, setPoliticianName] = useState("");
+  const [politicianNameSi, setPoliticianNameSi] = useState("");
+  const [politicianNameTa, setPoliticianNameTa] = useState("");
   const [selectedPolitician, setSelectedPolitician] = useState("");
   const [selectedParty, setSelectedParty] = useState("");
 
   return (
     <section className="admin-panel">
-      <div className="panel-heading"><span className="step-number">01</span><div><h2>Profiles & parties</h2><p>Build the reference directory before creating statements.</p></div></div>
+      <div className="panel-heading"><span className="step-number">01</span><div><h2>{t("Profiles & parties")}</h2><p>{t("Build the reference directory before creating statements.")}</p></div></div>
       <form className="admin-form" onSubmit={(event) => {
         event.preventDefault();
         void runAction(async () => {
           await api("/api/v1/admin/parties", {
             method: "POST",
-            body: JSON.stringify({ name: partyName, slug: partySlug }),
+            body: JSON.stringify({ name: partyName, nameSi: partyNameSi || null, nameTa: partyNameTa || null, slug: partySlug }),
           }, csrfToken);
           setPartyName("");
+          setPartyNameSi("");
+          setPartyNameTa("");
           setPartySlug("");
-        }, "Political party created.");
+        }, t("Political party created."));
       }}>
-        <h3>Add political party</h3>
+        <h3>{t("Add political party")}</h3>
         <div className="form-row">
-          <label>Party name<input required value={partyName} onChange={(event) => setPartyName(event.target.value)} /></label>
-          <label>URL slug<input required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" value={partySlug} onChange={(event) => setPartySlug(event.target.value)} placeholder="party-name" /></label>
+          <label>{t("Party name")}<input required value={partyName} onChange={(event) => setPartyName(event.target.value)} /></label>
+          <label>{t("URL slug")}<input required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" value={partySlug} onChange={(event) => setPartySlug(event.target.value)} placeholder="party-name" /></label>
         </div>
-        <button className="secondary-button">Add party</button>
+        <div className="form-row">
+          <label>{t("Sinhala name (optional)")}<input lang="si" value={partyNameSi} onChange={(event) => setPartyNameSi(event.target.value)} /></label>
+          <label>{t("Tamil name (optional)")}<input lang="ta" value={partyNameTa} onChange={(event) => setPartyNameTa(event.target.value)} /></label>
+        </div>
+        <button className="secondary-button">{t("Add party")}</button>
       </form>
       <form className="admin-form form-divider" onSubmit={(event) => {
         event.preventDefault();
         void runAction(async () => {
           const result = await api<{ data: { id: string } }>("/api/v1/admin/politicians", {
             method: "POST",
-            body: JSON.stringify({ fullName: politicianName }),
+            body: JSON.stringify({ fullName: politicianName, fullNameSi: politicianNameSi || null, fullNameTa: politicianNameTa || null }),
           }, csrfToken);
           setSelectedPolitician(result.data.id);
           setPoliticianName("");
-        }, "Politician profile created.");
+          setPoliticianNameSi("");
+          setPoliticianNameTa("");
+        }, t("Politician profile created."));
       }}>
-        <h3>Add politician profile</h3>
-        <label>Full name<input required value={politicianName} onChange={(event) => setPoliticianName(event.target.value)} /></label>
-        <button className="secondary-button">Create profile</button>
+        <h3>{t("Add politician profile")}</h3>
+        <div className="form-row">
+          <label>{t("Full name")}<input required value={politicianName} onChange={(event) => setPoliticianName(event.target.value)} /></label>
+          <label>{t("Sinhala name (optional)")}<input lang="si" value={politicianNameSi} onChange={(event) => setPoliticianNameSi(event.target.value)} /></label>
+        </div>
+        <label>{t("Tamil name (optional)")}<input lang="ta" value={politicianNameTa} onChange={(event) => setPoliticianNameTa(event.target.value)} /></label>
+        <button className="secondary-button">{t("Create profile")}</button>
       </form>
       {politicians.length > 0 && parties.length > 0 && (
         <form className="admin-form form-divider" onSubmit={(event) => {
@@ -370,18 +393,18 @@ function RecordSetup({
               method: "POST",
               body: JSON.stringify({ partyId: Number(selectedParty), isCurrent: true }),
             }, csrfToken);
-          }, "Party affiliation added to profile history.");
+          }, t("Party affiliation added to profile history."));
         }}>
-          <h3>Record current party affiliation</h3>
+          <h3>{t("Record current party affiliation")}</h3>
           <div className="form-row">
-            <label>Politician<select required value={selectedPolitician} onChange={(event) => setSelectedPolitician(event.target.value)}>
-              <option value="">Select a profile</option>{politicians.map((person) => <option key={person.id} value={person.id}>{person.name}</option>)}
+            <label>{t("Politician")}<select required value={selectedPolitician} onChange={(event) => setSelectedPolitician(event.target.value)}>
+              <option value="">{t("Select a profile")}</option>{politicians.map((person) => <option key={person.id} value={person.id}>{person.name}</option>)}
             </select></label>
-            <label>Party<select required value={selectedParty} onChange={(event) => setSelectedParty(event.target.value)}>
-              <option value="">Select a party</option>{parties.map((party) => <option key={party.id} value={party.id}>{party.name}</option>)}
+            <label>{t("Party")}<select required value={selectedParty} onChange={(event) => setSelectedParty(event.target.value)}>
+              <option value="">{t("Select a party")}</option>{parties.map((party) => <option key={party.id} value={party.id}>{party.name}</option>)}
             </select></label>
           </div>
-          <button className="secondary-button">Add affiliation</button>
+          <button className="secondary-button">{t("Add affiliation")}</button>
         </form>
       )}
     </section>
@@ -399,6 +422,7 @@ function StatementForm({
   categories: Category[];
   runAction: (action: () => Promise<void>, message: string) => Promise<void>;
 }) {
+  const { t } = useLanguage();
   const [politicianId, setPoliticianId] = useState("");
   const [quotation, setQuotation] = useState("");
   const [statementDate, setStatementDate] = useState("");
@@ -411,9 +435,9 @@ function StatementForm({
 
   return (
     <section className="admin-panel statement-create-panel">
-      <div className="panel-heading"><span className="step-number">02</span><div><h2>New statement record</h2><p>Draft, document a source, then send it for independent review.</p></div></div>
+      <div className="panel-heading"><span className="step-number">02</span><div><h2>{t("New statement record")}</h2><p>{t("Draft, document a source, then send it for independent review.")}</p></div></div>
       {politicians.length === 0
-        ? <p className="inline-note">Create a politician profile before adding statement records.</p>
+        ? <p className="inline-note">{t("Create a politician profile before adding statement records.")}</p>
         : <form className="admin-form" onSubmit={(event) => {
           event.preventDefault();
           void runAction(async () => {
@@ -442,33 +466,33 @@ function StatementForm({
             setSourceUrl("");
             setContext("");
             setPublisher("");
-          }, "Statement submitted for independent review.");
+          }, t("Statement submitted for independent review."));
         }}>
-          <label>Politician<select required value={politicianId} onChange={(event) => setPoliticianId(event.target.value)}>
-            <option value="">Select a politician</option>{politicians.map((person) => <option key={person.id} value={person.id}>{person.name}</option>)}
+          <label>{t("Politician")}<select required value={politicianId} onChange={(event) => setPoliticianId(event.target.value)}>
+            <option value="">{t("Select a politician")}</option>{politicians.map((person) => <option key={person.id} value={person.id}>{person.name}</option>)}
           </select></label>
-          <label>Quotation<textarea required rows={3} maxLength={10000} value={quotation} onChange={(event) => setQuotation(event.target.value)} /></label>
+          <label>{t("Quotation")}<textarea required rows={3} maxLength={10000} lang={language === "other" ? undefined : language} value={quotation} onChange={(event) => setQuotation(event.target.value)} /><span className="inline-note">{t("Enter the statement in its original language; it will not be auto-translated.")}</span></label>
           <div className="form-row">
-            <label>Statement date<input type="date" value={statementDate} onChange={(event) => setStatementDate(event.target.value)} /></label>
-            <label>Language<select value={language} onChange={(event) => setLanguage(event.target.value)}>
-              <option value="en">English</option><option value="si">Sinhala</option><option value="ta">Tamil</option><option value="other">Other</option>
+            <label>{t("Statement date")}<input type="date" value={statementDate} onChange={(event) => setStatementDate(event.target.value)} /></label>
+            <label>{t("Language")}<select value={language} onChange={(event) => setLanguage(event.target.value)}>
+              <option value="en">{t("English")}</option><option value="si">{t("Sinhala")}</option><option value="ta">{t("Tamil")}</option><option value="other">{t("Other")}</option>
             </select></label>
           </div>
           <div className="form-row">
-            <label>Statement type<select value={statementType} onChange={(event) => setStatementType(event.target.value)}>
-              <option value="promise">Promise</option><option value="factual_claim">Factual claim</option><option value="announcement">Announcement</option><option value="position">Position</option><option value="opinion">Opinion</option><option value="other">Other</option>
+            <label>{t("Statement type")}<select value={statementType} onChange={(event) => setStatementType(event.target.value)}>
+              <option value="promise">{t("Promise")}</option><option value="factual_claim">{t("Factual claim")}</option><option value="announcement">{t("Announcement")}</option><option value="position">{t("Position")}</option><option value="opinion">{t("Opinion")}</option><option value="other">{t("Other")}</option>
             </select></label>
-            <label>Category<select value={categoryId} onChange={(event) => setCategoryId(event.target.value)}>
-              <option value="">No category</option>{categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
+            <label>{t("Category")}<select value={categoryId} onChange={(event) => setCategoryId(event.target.value)}>
+              <option value="">{t("No category")}</option>{categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
             </select></label>
           </div>
-          <label>Context<textarea rows={2} maxLength={10000} value={context} onChange={(event) => setContext(event.target.value)} /></label>
+          <label>{t("Context")}<textarea rows={2} maxLength={10000} value={context} onChange={(event) => setContext(event.target.value)} /></label>
           <div className="form-row">
-            <label>Source URL<input type="url" required value={sourceUrl} onChange={(event) => setSourceUrl(event.target.value)} placeholder="https://" /></label>
-            <label>Publisher<input value={publisher} onChange={(event) => setPublisher(event.target.value)} /></label>
+            <label>{t("Source URL")}<input type="url" required value={sourceUrl} onChange={(event) => setSourceUrl(event.target.value)} placeholder="https://" /></label>
+            <label>{t("Publisher")}<input value={publisher} onChange={(event) => setPublisher(event.target.value)} /></label>
           </div>
-          <p className="inline-note">A source link is required. Uploading preserved evidence files is not enabled yet.</p>
-          <button className="primary-button">Create & submit for review</button>
+          <p className="inline-note">{t("A source link is required. Uploading preserved evidence files is not enabled yet.")}</p>
+          <button className="primary-button">{t("Create & submit for review")}</button>
         </form>}
     </section>
   );
@@ -489,6 +513,7 @@ function StatementQueue({
   categories: Category[];
   runAction: (action: () => Promise<void>, message: string) => Promise<void>;
 }) {
+  const { t } = useLanguage();
   const canEvidenceReview = admin.permissions.includes("statements:evidence_review");
   const canEditorialReview = admin.permissions.includes("statements:editorial_review");
   const canPublish = admin.permissions.includes("statements:publish");
@@ -497,20 +522,20 @@ function StatementQueue({
   return (
     <section className="queue-section">
       <div className="queue-heading">
-        <div><p className="admin-eyebrow">EDITORIAL WORKFLOW</p><h2>Statement queue</h2></div>
-        <span>{statements.length} recent {statements.length === 1 ? "record" : "records"}</span>
+        <div><p className="admin-eyebrow">{t("EDITORIAL WORKFLOW")}</p><h2>{t("Statement queue")}</h2></div>
+        <span>{statements.length} {t("recent")} {t(statements.length === 1 ? "record" : "records")}</span>
       </div>
       {statements.length === 0
-        ? <div className="queue-empty">No statement records have been created yet.</div>
+        ? <div className="queue-empty">{t("No statement records have been created yet.")}</div>
         : <ul className="queue-list">{statements.map((statement) => (
           <li key={statement.id} className="queue-item">
             <div className="queue-record">
-              <div className="queue-meta"><span className={`status-pill status-${statement.publicationStatus}`}>{statement.publicationStatus.replaceAll("_", " ")}</span><span>{statement.statementDate ?? "Date unknown"}</span><span>{statement.politician.name}</span></div>
-              <p>{statement.quotation}</p>
-              <small>{statement.statementType.replaceAll("_", " ")} · {statement.language.toUpperCase()} · {statement.sourceCount} {statement.sourceCount === 1 ? "source" : "sources"} · Added by {statement.createdBy}</small>
+              <div className="queue-meta"><span className={`status-pill status-${statement.publicationStatus}`}>{t(statement.publicationStatus.replaceAll("_", " "))}</span><span>{statement.statementDate ?? t("Date unknown")}</span><span>{statement.politician.name}</span></div>
+              <p lang={statement.language === "other" ? undefined : statement.language}>{statement.quotation}</p>
+              <small>{translateStatementType(statement.statementType, t)} · {statement.language.toUpperCase()} · {statement.sourceCount} {t(statement.sourceCount === 1 ? "source" : "sources")} · {t("Added by")} {statement.createdBy}</small>
               {statement.publicationStatus === "draft" && statement.createdById === admin.id && (
                 <button className="draft-edit-toggle" type="button" onClick={() => setEditingId(editingId === statement.id ? null : statement.id)}>
-                  {editingId === statement.id ? "Close editor" : "Edit draft & resubmit"}
+                  {editingId === statement.id ? t("Close editor") : t("Edit draft & resubmit")}
                 </button>
               )}
               {editingId === statement.id && (
@@ -537,7 +562,7 @@ function StatementQueue({
                       notes: null,
                     }),
                   }, csrfToken);
-                }, "Evidence review saved.")}>Approve evidence</button>}
+                }, t("Evidence review saved."))}>{t("Approve evidence")}</button>}
                 {canEditorialReview && <button className="secondary-button" onClick={() => void runAction(async () => {
                   await api(`/api/v1/admin/statements/${encodeURIComponent(statement.id)}/reviews`, {
                     method: "POST",
@@ -549,16 +574,16 @@ function StatementQueue({
                       notes: null,
                     }),
                   }, csrfToken);
-                }, "Editorial review saved.")}>Approve editorial review</button>}
+                }, t("Editorial review saved."))}>{t("Approve editorial review")}</button>}
                 {canPublish && <button className="primary-button" onClick={() => void runAction(async () => {
                   await api(`/api/v1/admin/statements/${encodeURIComponent(statement.id)}/publish`, {
                     method: "POST",
                     body: JSON.stringify({}),
                   }, csrfToken);
-                }, "Statement published to the public archive.")}>Publish</button>}
+                }, t("Statement published to the public archive."))}>{t("Publish")}</button>}
               </div>
             )}
-            {statement.publicationStatus === "published" && <a className="public-record-link" href={`${import.meta.env.VITE_PUBLIC_SITE_URL ?? "http://localhost:5173"}/statements/${encodeURIComponent(statement.id)}`} target="_blank" rel="noreferrer">Open public record ↗</a>}
+            {statement.publicationStatus === "published" && <a className="public-record-link" href={`${import.meta.env.VITE_PUBLIC_SITE_URL ?? "http://localhost:5173"}/statements/${encodeURIComponent(statement.id)}`} target="_blank" rel="noreferrer">{t("Open public record ↗")}</a>}
           </li>
         ))}</ul>}
     </section>
@@ -580,6 +605,7 @@ function DraftEditor({
   runAction: (action: () => Promise<void>, message: string) => Promise<void>;
   onSaved: () => void;
 }) {
+  const { t } = useLanguage();
   const [quotation, setQuotation] = useState(statement.quotation);
   const [politicianId, setPoliticianId] = useState(statement.politician.id);
   const [statementDate, setStatementDate] = useState(statement.statementDate ?? "");
@@ -619,29 +645,30 @@ function DraftEditor({
           body: JSON.stringify({}),
         }, csrfToken);
         onSaved();
-      }, "Updated statement submitted for review.");
+      }, t("Updated statement submitted for review."));
     }}>
-      <label>Quotation<textarea required rows={3} value={quotation} onChange={(event) => setQuotation(event.target.value)} /></label>
+      <label>{t("Quotation")}<textarea required rows={3} lang={language === "other" ? undefined : language} value={quotation} onChange={(event) => setQuotation(event.target.value)} /><span className="inline-note">{t("Enter the statement in its original language; it will not be auto-translated.")}</span></label>
       <div className="form-row">
-        <label>Politician<select value={politicianId} onChange={(event) => setPoliticianId(event.target.value)}>{politicians.map((person) => <option key={person.id} value={person.id}>{person.name}</option>)}</select></label>
-        <label>Statement date<input type="date" value={statementDate} onChange={(event) => setStatementDate(event.target.value)} /></label>
+        <label>{t("Politician")}<select value={politicianId} onChange={(event) => setPoliticianId(event.target.value)}>{politicians.map((person) => <option key={person.id} value={person.id}>{person.name}</option>)}</select></label>
+        <label>{t("Statement date")}<input type="date" value={statementDate} onChange={(event) => setStatementDate(event.target.value)} /></label>
       </div>
       <div className="form-row">
-        <label>Type<select value={statementType} onChange={(event) => setStatementType(event.target.value)}><option value="promise">Promise</option><option value="factual_claim">Factual claim</option><option value="announcement">Announcement</option><option value="position">Position</option><option value="opinion">Opinion</option><option value="other">Other</option></select></label>
-        <label>Language<select value={language} onChange={(event) => setLanguage(event.target.value)}><option value="en">English</option><option value="si">Sinhala</option><option value="ta">Tamil</option><option value="other">Other</option></select></label>
+        <label>{t("Type")}<select value={statementType} onChange={(event) => setStatementType(event.target.value)}><option value="promise">{t("Promise")}</option><option value="factual_claim">{t("Factual claim")}</option><option value="announcement">{t("Announcement")}</option><option value="position">{t("Position")}</option><option value="opinion">{t("Opinion")}</option><option value="other">{t("Other")}</option></select></label>
+        <label>{t("Language")}<select value={language} onChange={(event) => setLanguage(event.target.value)}><option value="en">{t("English")}</option><option value="si">{t("Sinhala")}</option><option value="ta">{t("Tamil")}</option><option value="other">{t("Other")}</option></select></label>
       </div>
       <div className="form-row">
-        <label>Category<select value={categoryId} onChange={(event) => setCategoryId(event.target.value)}><option value="">No category</option>{categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}</select></label>
-        <label>Location<input value={location} onChange={(event) => setLocation(event.target.value)} /></label>
+        <label>{t("Category")}<select value={categoryId} onChange={(event) => setCategoryId(event.target.value)}><option value="">{t("No category")}</option>{categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}</select></label>
+        <label>{t("Location")}<input value={location} onChange={(event) => setLocation(event.target.value)} /></label>
       </div>
-      <label>Context<textarea rows={2} value={context} onChange={(event) => setContext(event.target.value)} /></label>
-      <label>Add another source (optional)<input type="url" value={sourceUrl} onChange={(event) => setSourceUrl(event.target.value)} placeholder="https://" /></label>
-      <button className="primary-button">Save draft & submit again</button>
+      <label>{t("Context")}<textarea rows={2} value={context} onChange={(event) => setContext(event.target.value)} /></label>
+      <label>{t("Add another source (optional)")}<input type="url" value={sourceUrl} onChange={(event) => setSourceUrl(event.target.value)} placeholder="https://" /></label>
+      <button className="primary-button">{t("Save draft & submit again")}</button>
     </form>
   );
 }
 
 function AuditPanel() {
+  const { language, t } = useLanguage();
   const [logs, setLogs] = useState<AuditLog[]>([]);
   const [error, setError] = useState("");
 
@@ -649,29 +676,45 @@ function AuditPanel() {
     setError("");
     api<{ data: AuditLog[] }>("/api/v1/admin/audit-logs?limit=30")
       .then((response) => setLogs(response.data))
-      .catch((cause: unknown) => setError(cause instanceof Error ? cause.message : "Could not load the audit log."));
-  }, []);
+      .catch((cause: unknown) => setError(cause instanceof Error ? cause.message : t("Could not load the audit log.")));
+  }, [t]);
 
   useEffect(() => refresh(), [refresh]);
 
   return (
     <section className="audit-section">
       <div className="queue-heading">
-        <div><p className="admin-eyebrow">TRACEABLE EDITORIAL ACTIONS</p><h2>Recent audit log</h2></div>
-        <button className="quiet-refresh" type="button" onClick={refresh}>Refresh</button>
+        <div><p className="admin-eyebrow">{t("TRACEABLE EDITORIAL ACTIONS")}</p><h2>{t("Recent audit log")}</h2></div>
+        <button className="quiet-refresh" type="button" onClick={refresh}>{t("Refresh")}</button>
       </div>
       {error && <p className="admin-alert error" role="alert">{error}</p>}
       {!error && logs.length === 0
-        ? <div className="queue-empty">No administrative actions have been recorded.</div>
+        ? <div className="queue-empty">{t("No administrative actions have been recorded.")}</div>
         : <ul className="audit-list">{logs.map((log) => (
           <li key={log.id}>
-            <span className="audit-action">{log.action.replaceAll("_", " ")}</span>
-            <span>{log.entityType.replaceAll("_", " ")} · {log.entityId}</span>
-            <span>{log.actor ?? "System"} · {new Date(log.createdAt).toLocaleString()}</span>
+            <span className="audit-action">{t(log.action.replaceAll("_", " "))}</span>
+            <span>{t(log.entityType.replaceAll("_", " "))} · {log.entityId}</span>
+            <span>{log.actor ?? t("System")} · {new Date(log.createdAt).toLocaleString(language === "si" ? "si-LK" : language === "ta" ? "ta-LK" : "en-LK")}</span>
           </li>
         ))}</ul>}
     </section>
   );
+}
+
+function translateStatementType(value: string, t: (text: string) => string): string {
+  const labels: Record<string, string> = {
+    promise: "Promise",
+    factual_claim: "Factual claim",
+    announcement: "Announcement",
+    position: "Position",
+    opinion: "Opinion",
+    other: "Other",
+  };
+  return t(labels[value] ?? value.replaceAll("_", " "));
+}
+
+function App() {
+  return <LanguageProvider><AppContent /></LanguageProvider>;
 }
 
 export default App;

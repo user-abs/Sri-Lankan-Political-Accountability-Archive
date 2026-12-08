@@ -35,6 +35,8 @@ button { cursor: pointer; }
 .admin-user { display: flex; align-items: center; gap: 22px; font-size: 12px; }
 .admin-user > span { display: flex; flex-direction: column; gap: 4px; text-align: right; }
 .admin-user small { color: #a4b3aa; font-size: 10px; }
+.language-switcher { min-height: 32px; padding: 4px 8px; border: 1px solid var(--line); color: var(--ink); background: transparent; font: inherit; font-size: 11px; }
+.admin-header .language-switcher { border-color: #6b847a; color: #f4f5f0; background: #172b27; }
 .quiet-button { padding: 8px 0; border: 0; color: #d8e1db; background: transparent; font-size: 11px; }
 .quiet-button:hover { color: white; }
 
@@ -128,6 +130,7 @@ button { cursor: pointer; }
 .login-panel { width: min(100%, 430px); padding: 38px; border: 1px solid #dce1da; background: #f8f9f5; }
 .login-brand { margin-bottom: 42px; color: var(--ink); }
 .login-panel .admin-eyebrow { margin-bottom: 8px; }
+.login-language { display: flex; justify-content: flex-end; margin-top: -28px; margin-bottom: 16px; }
 .login-intro { margin: 13px 0 26px; color: var(--muted); font-size: 12px; line-height: 1.65; }
 .login-form { gap: 17px; }
 .return-link { display: inline-block; margin-top: 25px; color: var(--green); font-size: 10px; text-decoration: none; }
@@ -138,10 +141,11 @@ button { cursor: pointer; }
 }
 
 @media (max-width: 640px) {
-  .admin-header { height: 62px; padding: 0 17px; }
+  .admin-header { height: auto; min-height: 62px; flex-wrap: wrap; gap: 10px; padding: 8px 17px; }
   .admin-brand { gap: 8px; font-size: 8px; }
   .admin-brand-mark { width: 30px; height: 30px; }
   .admin-user { gap: 12px; font-size: 10px; }
+  .admin-user .language-switcher { max-width: 82px; padding: 4px; font-size: 10px; }
   .workspace-main { width: calc(100% - 32px); padding: 38px 0 50px; }
   .workspace-title { align-items: flex-start; gap: 12px; flex-direction: column; }
   .admin-panel { padding: 18px 15px; }

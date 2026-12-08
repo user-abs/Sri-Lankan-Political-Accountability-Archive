@@ -19,6 +19,8 @@ interface PoliticianRow extends RowDataPacket {
   photograph_url: string | null;
   biography?: string | null;
   current_party: string | null;
+  current_party_si: string | null;
+  current_party_ta: string | null;
   current_position: string | null;
 }
 
@@ -36,6 +38,8 @@ interface PartyRow extends RowDataPacket {
 
 interface PartyHistoryRow extends RowDataPacket {
   name: string;
+  name_si: string | null;
+  name_ta: string | null;
   start_date: string | null;
   end_date: string | null;
   is_current: number;
@@ -66,6 +70,22 @@ const politicianSelect = `
       LIMIT 1
     ) AS current_party,
     (
+      SELECT party.name_si
+      FROM politician_party_history AS history
+      JOIN political_parties AS party ON party.id = history.party_id
+      WHERE history.politician_id = p.id AND history.is_current = TRUE
+      ORDER BY history.start_date DESC, history.id DESC
+      LIMIT 1
+    ) AS current_party_si,
+    (
+      SELECT party.name_ta
+      FROM politician_party_history AS history
+      JOIN political_parties AS party ON party.id = history.party_id
+      WHERE history.politician_id = p.id AND history.is_current = TRUE
+      ORDER BY history.start_date DESC, history.id DESC
+      LIMIT 1
+    ) AS current_party_ta,
+    (
       SELECT pos.title
       FROM politician_positions AS pos
       WHERE pos.politician_id = p.id AND pos.is_current = TRUE
@@ -82,6 +102,8 @@ function mapSummary(row: PoliticianRow): PoliticianSummary {
     fullNameTa: row.full_name_ta,
     photographUrl: row.photograph_url,
     currentParty: row.current_party,
+    currentPartySi: row.current_party_si,
+    currentPartyTa: row.current_party_ta,
     currentPosition: row.current_position,
   };
 }
@@ -161,7 +183,8 @@ export class MySqlPoliticianStore implements PoliticianStore {
     }
 
     const [partyRows] = await this.pool.execute<PartyHistoryRow[]>(
-      `SELECT party.name, history.start_date, history.end_date, history.is_current
+      `SELECT party.name, party.name_si, party.name_ta,
+              history.start_date, history.end_date, history.is_current
        FROM politician_party_history AS history
        JOIN political_parties AS party ON party.id = history.party_id
        WHERE history.politician_id = (
@@ -183,6 +206,8 @@ export class MySqlPoliticianStore implements PoliticianStore {
       biography: row.biography ?? null,
       partyHistory: partyRows.map((party) => ({
         name: party.name,
+        nameSi: party.name_si,
+        nameTa: party.name_ta,
         startDate: party.start_date,
         endDate: party.end_date,
         isCurrent: Boolean(party.is_current),

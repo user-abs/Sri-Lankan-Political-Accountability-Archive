@@ -24,8 +24,12 @@ interface StatementRow extends RowDataPacket {
   published_at: string | null;
   politician_id: string;
   politician_name: string;
+  politician_name_si: string | null;
+  politician_name_ta: string | null;
   category_id: number | null;
   category_name: string | null;
+  category_name_si: string | null;
+  category_name_ta: string | null;
 }
 
 interface CountRow extends RowDataPacket {
@@ -45,8 +49,11 @@ const statementSelect = `
          statement.language, statement.statement_type, statement.verification_status,
          statement.factual_assessment, statement.location, statement.context,
          statement.published_at, politician.public_id AS politician_id,
-         politician.full_name AS politician_name, category.id AS category_id,
-         category.name AS category_name
+         politician.full_name AS politician_name,
+         politician.full_name_si AS politician_name_si,
+         politician.full_name_ta AS politician_name_ta, category.id AS category_id,
+         category.name AS category_name, category.name_si AS category_name_si,
+         category.name_ta AS category_name_ta
   FROM statements AS statement
   JOIN politicians AS politician ON politician.id = statement.politician_id
   LEFT JOIN statement_categories AS category ON category.id = statement.category_id`;
@@ -60,10 +67,20 @@ function mapSummary(row: StatementRow): PublicStatementSummary {
     statementType: row.statement_type,
     verificationStatus: row.verification_status,
     factualAssessment: row.factual_assessment,
-    politician: { id: row.politician_id, name: row.politician_name },
+    politician: {
+      id: row.politician_id,
+      name: row.politician_name,
+      nameSi: row.politician_name_si,
+      nameTa: row.politician_name_ta,
+    },
     category: row.category_id === null || row.category_name === null
       ? null
-      : { id: row.category_id, name: row.category_name },
+      : {
+          id: row.category_id,
+          name: row.category_name,
+          nameSi: row.category_name_si,
+          nameTa: row.category_name_ta,
+        },
   };
 }
 
